@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b2bbe72d6c4dd227b6e7a8573b42a4328139277db7cb2de45324dd845193e8b1",
-      "source": {
-        "revision": "af7608e5931c9c438922202f17b89c5aa3f8e0af",
-        "path": "README.md",
-        "sha256": "a55cb2d01d6808a173402d69e1b7a9729925e5e05bde2ce4caf81107be157aef",
-        "authors": [
-          "Fırat Ateş"
-        ],
-        "locator": "Section Seven, Problem Seven dot Four, the question about the HNN extension, page thirty-three.",
-        "prior_credit": "Fırat Ateş posed the question in version one of the preprint and gave the HNN presentation in Proposition Two dot One. The discussion preceding the question credits Bogopolski, Martino, Maslakova and Ventura for the free-by-cyclic case and Logan for ascending HNN extensions of finitely generated free groups."
-      },
       "reading": {
         "en": {
           "statement": "For every choice of $G$, $H$, $K$ and $\\rho$ as specified below, is the conjugacy problem decidable in the HNN extension\n\\[\nG*_{\\rho}=\\langle G,y\\mid yhy^{-1}=\\rho(h)\\ \\text{for all }h\\in H\\rangle?\n\\]\nFor each such extension, the requested algorithm must halt on every pair of finite words in a free basis of $G$, the stable letter $y$, and their inverses, and return yes exactly when the two words represent conjugate elements of $G*_{\\rho}$.",
@@ -35,7 +23,43 @@
           "title": "自由群的等有限指数 HNN 扩张中的共轭可判定性",
           "value": "若这一类扩张的共轭问题可判定，论文所讨论的可判定性结果便可推广到有限生成自由群中两个关联子群具有同一有限指数且指数大于一的情形。一个反例则会给出该类中共轭问题不可判定的扩张。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "指数二满足下界。秩一容许所有 m 大于一，产生原文指出的 Baumslag–Solitar 群。秩零的底群平凡，惟一子群指数为一，前提无实例。指数一、无限指数与非满的关联单射均在题设范围之外。空字表示单位元。https://arxiv.org/pdf/2612.18299v1#page=33",
+        "correspondence": {
+          "conclusion": "对固定的每一组合法参数，存在一个可计算的布尔函数，在任意一对有限字上停机，且当且仅当该对字在 HNN 扩张中表示共轭元素时返回真。",
+          "correspondence": "选定并编号有限自由基即可将任意底群表示成 FreeGroup (Fin rank)，沿此同构传送 H、K 和 ρ，并将稳定字母映到稳定字母。所得 HNN 扩张同构，任意两组有限生成字母之间都可以用固定的有限字替换来传送共轭判定。Lean 字编码可计算地转换为有限字母表的通常编码，正规闭包成员关系则恰好等价于商群中的共轭等式。",
+          "definitions": "底群由有限基上的自由群表示，K 是原文的像子群 ρ(H)。HNN 扩张由底群和一个稳定字母生成，并对 H 中每个元素施加命题 2.1 所示共轭关系。Lean 在加上稳定字母的环境自由群中取关系词的正规闭包，利用模该正规子群相等来陈述商群共轭。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+          "hypotheses": "任意有限秩、该自由群的任意两个子群、任意关联群同构及共同指数 m。只要求两个子群的指数都等于同一自然数 m，且 m 大于一。子群可重合，可为非正规子群，同构可任意选取。",
+          "reviewer": "site-review-as7AN0YQwZNqk_fKuLhECagoJCxJ0t5gmBxXq3HBftc",
+          "scope": "冻结目标对应第 7.4 题第一问，其中原文将相应 Zappa–Szép 积列为同一问题的等价表述。该条目在论文第一版作为开放问题提出。额外关系所定义的商群是紧随其后的第二问。第 7.3 题另问陪集保持及正规核。归功依据论文和固定上游声明，Lean 命题作静态审阅。https://arxiv.org/pdf/2612.18299v1#page=6 https://arxiv.org/pdf/2612.18299v1#page=33",
+          "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv:2612.18299v1，2026 年 12 月 11 日，第 7 节第 7.4 题第一问，印刷页与 PDF 页均为 33。冻结 README 第 5 至 9 行写出所问的 HNN 扩张与共轭判定任务，第 13 行列出来源，第 17 行给出全部群论前提。https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=33"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib，使用 FreeGroup 及其泛性质、Subgroup.index、乘法等价、Subgroup.normalClosure 和 Computable。将环境自由群对正规闭包取商及商映射满射性提供共轭判据。与来源的 HNN 表示由命题 2.1 及其证明定位。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+        "domains": "任意有限生成自由底群及其等有限指数的两个关联子群，输入为由底群自由基、一个稳定字母及其逆元组成的任意有限字对。共轭元遍历整个 HNN 扩张，在 Lean 中用环境自由群的原像表示。",
+        "evidence": {
+          "audit_sha256": "0f8176790712214a86ae18c5e0ee421d53104510d7488cc6bab05560cdbed78a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42f4bdfdb22c3aaa985e6b9cdcc8627cb88fb8786842f66777acceb7ab4bf7e3"
+        },
+        "nonvacuity": "取底群为无限循环群，H 和 K 都取其指数二的平方子群，ρ 取恒等同构。若需 H 与 K 不同且非正规，可取秩二自由群到三元对称群的满射，取两个不同点稳定子群的原像，并用一个提升的置换作共轭。两原像都有指数三，且该共轭给出所需同构。",
+        "preparer": "site-publication-af7608e5931c9c438922202f17b89c5aa3f8e0af",
+        "reviewer": "site-review-as7AN0YQwZNqk_fKuLhECagoJCxJ0t5gmBxXq3HBftc",
+        "source_sha256": "a55cb2d01d6808a173402d69e1b7a9729925e5e05bde2ce4caf81107be157aef",
+        "target_digest": "b2bbe72d6c4dd227b6e7a8573b42a4328139277db7cb2de45324dd845193e8b1"
+      },
+      "source": {
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Section Seven, Problem Seven dot Four, the question about the HNN extension, page thirty-three.",
+        "path": "README.md",
+        "prior_credit": "Fırat Ateş posed the question in version one of the preprint and gave the HNN presentation in Proposition Two dot One. The discussion preceding the question credits Bogopolski, Martino, Maslakova and Ventura for the free-by-cyclic case and Logan for ascending HNN extensions of finitely generated free groups.",
+        "revision": "af7608e5931c9c438922202f17b89c5aa3f8e0af",
+        "sha256": "a55cb2d01d6808a173402d69e1b7a9729925e5e05bde2ce4caf81107be157aef"
+      },
+      "state": "ready",
+      "target_digest": "b2bbe72d6c4dd227b6e7a8573b42a4328139277db7cb2de45324dd845193e8b1"
     }
   }
 }
