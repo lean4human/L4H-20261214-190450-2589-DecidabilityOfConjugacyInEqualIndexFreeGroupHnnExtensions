@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-190450-2589-DecidabilityOfConjugacyInEqualIndexFreeGroupHnnExtensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b2bbe72d6c4dd227b6e7a8573b42a4328139277db7cb2de45324dd845193e8b1",
+      "source": {
+        "revision": "af7608e5931c9c438922202f17b89c5aa3f8e0af",
+        "path": "README.md",
+        "sha256": "a55cb2d01d6808a173402d69e1b7a9729925e5e05bde2ce4caf81107be157aef",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Section Seven, Problem Seven dot Four, the question about the HNN extension, page thirty-three.",
+        "prior_credit": "Fırat Ateş posed the question in version one of the preprint and gave the HNN presentation in Proposition Two dot One. The discussion preceding the question credits Bogopolski, Martino, Maslakova and Ventura for the free-by-cyclic case and Logan for ascending HNN extensions of finitely generated free groups."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of $G$, $H$, $K$ and $\\rho$ as specified below, is the conjugacy problem decidable in the HNN extension\n\\[\nG*_{\\rho}=\\langle G,y\\mid yhy^{-1}=\\rho(h)\\ \\text{for all }h\\in H\\rangle?\n\\]\nFor each such extension, the requested algorithm must halt on every pair of finite words in a free basis of $G$, the stable letter $y$, and their inverses, and return yes exactly when the two words represent conjugate elements of $G*_{\\rho}$.",
+          "title": "Conjugacy decidability in HNN extensions of free groups with equal finite indices",
+          "value": "A decision procedure for conjugacy in this class would extend the decidability results discussed in the paper to finitely generated free bases with associated subgroups of equal finite index greater than one. A counterexample would identify an extension in this class with undecidable conjugacy."
+        },
+        "zh": {
+          "statement": "对于下述每一组 $G$、$H$、$K$ 和 $\\rho$，HNN 扩张\n\\[\nG*_{\\rho}=\\langle G,y\\mid yhy^{-1}=\\rho(h)\\ \\text{对所有 }h\\in H\\rangle\n\\]\n的共轭问题是否可判定？对每个这样的扩张，所求算法须在任意一对有限字上停机。这些字由 $G$ 的一组自由基、稳定字母 $y$ 及其逆元构成。算法当且仅当这两个字在 $G*_{\\rho}$ 中表示共轭元素时回答“是”。",
+          "title": "自由群的等有限指数 HNN 扩张中的共轭可判定性",
+          "value": "若这一类扩张的共轭问题可判定，论文所讨论的可判定性结果便可推广到有限生成自由群中两个关联子群具有同一有限指数且指数大于一的情形。一个反例则会给出该类中共轭问题不可判定的扩张。"
+        }
+      }
+    }
+  }
 }
