@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "rank = 0 时底群平凡，指数大于一的前提无实例。rank = 1 的无限循环底群在范围之内。",
+      "clause": "finite-rank-free-base",
+      "conclusion": "底群同构将 H、K 和同构 ρ 一起传送，保持指数。将稳定字母送到稳定字母可扩张为两个 HNN 表示间的同构，所以以标号自由群量化覆盖原问的所有底群。",
+      "definitions": "Fin rank 有 rank 个元素，FreeGroup (Fin rank) 是以这些标号为自由基的自由群。选任意有限自由基及其编号，便由自由群泛性质得到与原底群的同构。",
+      "dependencies": "用到有限类型 Fin、自由群泛性质和群同构下子群与陪集的传送。",
+      "hypotheses": "底群自由且有限生成由取型保证。H、K 同属这一底群，后续假设给定它们的指数和关联同构。",
+      "nonvacuity": "在秩一底群中取由自由生成元的平方生成的指数二子群，同时作为 H 和 K，并取恒等同构。",
+      "quantifiers": "rank 全称遍历自然数。给定 rank 后，H 与 K 各自遍历 FreeGroup (Fin rank) 的所有子群。",
+      "scope_and_credit": "README 第 17 行开头和 Target 第 4 行的对应片段逐字命中。有限生成自由群来自 Ateş 在第 33 页第 7.4 题开头的限定。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 属于题域。m = 1 及无限指数超出原问。两个子群若重合，指数仍须至少为二。",
+      "clause": "equal-finite-index",
+      "conclusion": "Lean 前提恰好表达共同指数有限且大于一。对于合规的 H、K，这个 m 唯一确定。",
+      "definitions": "Subgroup.index 以陪集类型的 Nat.card 表示指数。有限陪集类型的 Nat.card 是陪集数，无限陪集类型的 Nat.card 为零。左右陪集由取逆对应。",
+      "dependencies": "用到 Subgroup.index、Nat.card 及自然数严格序。",
+      "hypotheses": "两个等式共用 m。m 大于一使指数为正，并排除无限陪集情形。有限整数 m 大于一与此处自然数 m 大于一表示同一范围。",
+      "nonvacuity": "无限循环群中由 a^m 生成的子群对任意整数 m 大于一都有指数 m。取它作为 H、K 给出每个允许指数的实例。",
+      "quantifiers": "m 为外层全称参数。对同一底群和子群，三个相继的蕴含前提分别要求 1 < m、H.index = m、K.index = m。",
+      "scope_and_credit": "README 第 17 行指数条件和 Target 第 5 行逐字命中。Ateş 在第 33 页明确给出两个关联子群的同一有限指数及下界。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K = H 时包括 H 的任意自同构。K 与 H 不同时仍可有合法数据。非满单射若把目标选为像子群，则仍须对该像验证等指数。",
+      "clause": "associated-isomorphism",
+      "conclusion": "任意原文 ρ 可通过把像视为值域得到该乘法等价，反向则由与 K 的包含映射复合恢复原文的数据。",
+      "definitions": "乘法等价给出保乘法的双射，其定义域为 H 的子类型，值域为 K 的子类型。经 K 嵌入底群后，它的像子群恰为 K，因此对应原记号 ρ(H)。",
+      "dependencies": "用到子群子类型、乘法等价及子群元素到底群的强制转换。",
+      "hypotheses": "只要求关联子群之间的群同构和题设的共同指数。H 与 K 的正规性、是否重合以及同构能否延拓至整个底群都没有附加条件。",
+      "nonvacuity": "秩一的指数 m 子群上，生成元 a^m 可送到 a^m 或 a⁻ᵐ，给出两个可选同构。",
+      "quantifiers": "在给定 H、K 后，对乘法等价 rho : H ≃* K 作全称量化。",
+      "scope_and_credit": "README 第 17 行同构条件和 Target 第 4 行 rho 的逐字片段命中。Ateş 在第 33 页将关联同构写作从 H 到 ρ(H)，在第 5 页指出该同构未必延拓为底群自同构。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 H = K 且 ρ 为恒等，所列关系化为 y 与 H 中各元素交换。h = 1 的关系词本来就是单位元。",
+      "clause": "hnn-presentation",
+      "conclusion": "记环境群为 A，正规闭包为 N。A/N 有且仅有自由基和 y 及指定关系所给出的群表示。每个关系词在商群中为单位元，恰好给出 y h y⁻¹ = ρ(h)，方向与论文相同。由群表示的泛性质，A/N 即所问 HNN 扩张。",
+      "definitions": "Sum (Fin rank) Unit 在底群自由基旁加入恰好一个新字母。FreeGroup.lift 把底群的生成元送入左侧字母，稳定字母来自右侧的惟一元素。右侧生成元送到单位元可给出底群嵌入在取商之前的左逆。",
+      "dependencies": "用到自由群泛性质、集合的像、正规闭包、群商及表示的泛性质。",
+      "hypotheses": "取自由群上所有关系词 y h y⁻¹ ρ(h)⁻¹ 的正规闭包。h 与 ρ(h) 均由 includeBase 写入环境自由群。",
+      "nonvacuity": "取 G 为由 a 生成的无限循环群，H = K = ⟨a²⟩、ρ 为恒等。关系 y a² y⁻¹ = a² 蕴含对 H 其余各幂的关系，得到原文所列秩一情形中的 BS(2,2)。",
+      "quantifiers": "对每组外层参数定义环境群和关系。Set.range 的变量 h 遍历 H 的子类型，给出每个关联关系。",
+      "scope_and_credit": "README 第 6 至 8 行与 Target 第 6 至 14 行逐字命中。Ateş 第 5 页命题 2.1 及第 6 页的证明给出相同稳定字母和关系方向。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空字、纯底群字、纯稳定字母字及混合字都包含在输入域。标签恰为 rank 时已经表示稳定字母。",
+      "clause": "finite-word-inputs",
+      "conclusion": "每个通常的有限字可用 0 到 rank 减一标号底群字母，并以 rank 标号稳定字母。逐字母把所有大于等于 rank 的标签改为 rank，得到可计算的规范编码且保持求值。规范编码的嵌入与此规范化相互换算，故允许重复编码不会改变判定问题。",
+      "definitions": "自然数小于 rank 时选相应底群生成元，其余情况选稳定字母。布尔值为真给正字母，为假给逆字母。foldr 从左到右按原顺序相乘，空列表取单位元。",
+      "dependencies": "用到可计算的自然数比较、带符号字母和列表折叠。编码转换只在有限列表上逐字母进行。",
+      "hypotheses": "有限字无需先约化，逆元字母和任意相邻消去都由群内求值处理。每个自然数标签均有定义。",
+      "nonvacuity": "在秩一情形，[(0,true),(1,false)] 编码 a y⁻¹。将标签 1 换成 2 会得到同一求值，验证算法的正确性需覆盖两种输入。",
+      "quantifiers": "两个输入各自为 Word，即有限的自然数与布尔值配对列表。正确性对每个左字和右字都量化。",
+      "scope_and_credit": "README 第 9 行的字母与有限字短语和 Target 第 15 至 23 行逐字命中。有限字是冻结正文展开原文共轭问题时明确给出的输入。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单位元的空字、非共轭的字对及有重复字母编码的字对都必须得到停机输出。",
+      "clause": "total-decision-algorithm",
+      "conclusion": "逐扩张存在、逐字对停机的量词次序符合原文的群共轭可判定性。布尔真值与共轭谓词的双向联系由下一条约束。",
+      "definitions": "Computable answer 在字对和布尔值的可编码类型上表示递归可计算函数。作为总布尔函数的可计算实现，它在每个有效编码输入上终止，并产生该函数的布尔值。",
+      "dependencies": "用到 Mathlib 的 Computable 与自然数、布尔值、乘积及列表的有效编码。",
+      "hypotheses": "算法可依赖固定扩张及其生成字母。群数据没有被编码为算法输入，停机要求施加在该扩张的每个有限字对上。",
+      "nonvacuity": "例如取秩一指数二的合规数据，算法必须能处理包含基字母的字对和只含稳定字母的字对，输入长度没有上界。",
+      "quantifiers": "先全称给定 rank、H、K、rho、m 并接受指数前提，随后才存在 answer。一个固定 answer 必须应对该扩张的所有字对。",
+      "scope_and_credit": "README 第 9 行逐字给出对每个扩张的停机要求，Target 第 24 至 26 行逐字给出函数存在、可计算性及全体输入量词。此处落实 Ateş 在第 33 页提出的 decidable 要求。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个字评价到同一商群元素时可取 c = 1。空字与任何字共轭当且仅当另一个字也表示单位元。",
+      "clause": "conjugacy-correctness",
+      "conclusion": "两向推理给出 Lean 右端与扩张中共轭的等价。布尔值只有真与假，所以条件同时保证肯定与否定答案的正确性。",
+      "definitions": "令 q 为环境群到扩张商群的商映射，u、v 为两输入字的环境群求值，c 为共轭元。核等于 relations，因此 c u c⁻¹ v⁻¹ 属于 relations 等价于 q(c)q(u)q(c)⁻¹ = q(v)。",
+      "dependencies": "使用正规商的核、商映射的满射性、乘法同态保持逆元与乘积，以及群内消去。",
+      "hypotheses": "relations 是正规闭包。q 的满射性使任意商群共轭元可提升为某个 c，反向对环境群等式应用 q 即可。",
+      "nonvacuity": "空字与自身给出肯定实例。把所有底群生成元送到零、y 送到整数加法群的 1，每个 HNN 关系词的 y 指数和均为零。该群同态经过扩张商群，且整数群中共轭即相等，故空字与 y 给出否定实例。",
+      "quantifiers": "对任意两个输入字逐点要求返回值为真当且仅当存在环境群共轭元。这个共轭元可随字对而变。",
+      "scope_and_credit": "README 第 9 行的返回条件和 Target 第 27 至 29 行逐字命中。两个元素在同一 HNN 扩张中的共轭正是第 33 页第 7.4 题第一问所求。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42f4bdfdb22c3aaa985e6b9cdcc8627cb88fb8786842f66777acceb7ab4bf7e3",
+  "repository": "lean4human/L4H-20261214-190450-2589-DecidabilityOfConjugacyInEqualIndexFreeGroupHnnExtensions",
+  "reviewer_operation": "site-review-as7AN0YQwZNqk_fKuLhECagoJCxJ0t5gmBxXq3HBftc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号、登记修订和审查坐标相符。冻结修订为 1，冻结提交为 af7608e5931c9c438922202f17b89c5aa3f8e0af。README 第 1、5 至 9、13、17 行的题名、题目、引文和前提与出版请求和登记逐字一致。登记的中英文正文保留同一内容并附学科标签，参考文献及归功字段也与原稿一致。冻结 Target、实施 Target、出版请求和登记中解码出的 Lean 文件逐字节相同，含末尾换行。Target 的 SHA-256 与审查坐标和实施证据一致。原始 PDF、出版请求及四件相关上游快照的 SHA-256 与固定坐标相符，上游快照的 Git blob 也逐项核对。\n\n原文首页给出 Fırat Ateş 的署名和 2026 年 12 月 11 日的版本印记。第 33 页第 7.4 题写道 “Let G be a finitely generated free group and ρ : H → ρ(H) an isomorphism between subgroups of the same finite index m > 1. Is the conjugacy problem decidable for the HNN extension G∗ρ, that is, for the Zappa–Szép products G ▷◁ F(X) of [1] with G free?”。冻结文本以 K 命名原文的 ρ(H)，显式写出第 5 页命题 2.1 和第 6 页证明中的 HNN 表示，并将通常的逐群判定问题展开为每个扩张存在一个在全部输入上停机的算法。原文紧接着问 “What about the quotients M_R studied in this paper?”，第 6 页第 3 节将该群定义为添加额外关系后的商。第 33 页第 7.3 题的对象则是满足推论 6.3 的陪集输出族。https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6 https://arxiv.org/pdf/2612.18299v1#page=33\n\n等价的 Zappa–Szép 表述保留了题目的全部关联数据。对同指数的 H、K 各取含单位元的右陪集横截集，并选一个把单位元送到单位元的双射 t ↦ s(t)。在唯一分解 g = ht 上定义 κ(ht) = ρ(h)s(t)，得到双射及 κ(hg) = ρ(h)κ(g)。于是 θ_{Ha}(u) = κ(a)⁻¹κ(au) 与代表元选择相容，各输出是双射，且余循环式由中项消去得到。κ 在 H 上的限制正是 ρ。命题 2.1 因而给出该 HNN 扩张，冻结目标直接量化所需的任意同构。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6 https://arxiv.org/pdf/2612.18299v1#page=33\n\n登记以 Ateş 为提问者，以作者第一版日期记录 open-as-of，并引用命题 2.1 的 HNN 表示。该命题注明 Lawson 和 Wallis 等先例。第 33 至 34 页将自由群的循环扩张中的共轭判定归于 Bogopolski、Martino、Maslakova 和 Ventura，将有限生成自由群的上升 HNN 扩张中的共轭判定归于 Logan，将等同且正规的有限指数关联子群情形的多项式时间字问题归于 Shen 和 Ushakov。论文另指出有限指数范围之外有共轭不可判定的例子。Trureturing 固定声明 problem7_3 的结论是正规核成员关系与右陪集保持。现有固定证据支持将第 7.4 题第一问登记为原作者提出的开放问题，审查依据为论文、实施记录及 Lean 文本的静态数学核对。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=33 https://arxiv.org/pdf/2612.18299v1#page=34 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L42\n\n已核对参考证据对应的第 7.3 题实际提交请求。审核回执为 HTTP 200，后续状态为 submitted，披露回执为 accepted。实际请求和参考 evidence.json 去掉 agentDisclosure 后的内容相同，其规范 JSON 的 SHA-256 均等于受理披露中的 405dded0adc81f81c1a797872f40687ef5bed97524be42d0b475f2a70ddb5584。本件沿用相同的双语纯文字 reading、review_scope、逐字条款、supported 与 matches 审计字段，并附本次审查工具披露。",
+  "source_digest": "a55cb2d01d6808a173402d69e1b7a9729925e5e05bde2ce4caf81107be157aef",
+  "target_id": "proposition"
+}
